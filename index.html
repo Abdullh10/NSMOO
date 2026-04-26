@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أسئلة الغازات — مستوى الأولمبياد الكيميائي</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #f7f8fc;
+  --surface:     #ffffff;
+  --surface2:    #f0f2f9;
+  --surface3:    #e4e8f4;
+  --border:      rgba(0,0,0,0.08);
+  --border-h:    rgba(76,63,224,0.32);
+  --accent:      #4c3fe0;
+  --accent-l:    rgba(76,63,224,0.07);
+  --accent-m:    rgba(76,63,224,0.18);
+  --teal:        #0a8f68;
+  --teal-s:      rgba(10,143,104,0.08);
+  --amber:       #8a5200;
+  --amber-s:     rgba(138,82,0,0.08);
+  --red:         #b83232;
+  --red-s:       rgba(184,50,50,0.07);
+  --green:       #1a7535;
+  --green-s:     rgba(26,117,53,0.07);
+  --txt:         #111428;
+  --txt2:        #3d4268;
+  --txt3:        #8890b5;
+  --shad:        0 1px 12px rgba(76,63,224,0.07);
+  --shad-lg:     0 4px 28px rgba(76,63,224,0.12);
+  --r:           16px;
+  --r-s:         10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Noto Naskh Arabic',serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.85;
+  font-size:15px;
+}
+.topbar{width:100%;height:4px;background:linear-gradient(90deg,var(--accent),#8b70f8,var(--teal))}
+.wrap{max-width:780px;margin:0 auto;padding:2rem 1.5rem 5rem}
+
+/* ── HEADER ── */
+.hdr{text-align:center;margin-bottom:2.5rem;padding-top:1.5rem}
+.hdr-icon{
+  width:62px;height:62px;margin:0 auto 1rem;
+  background:var(--accent-l);border:1.5px solid var(--accent-m);
+  border-radius:18px;display:flex;align-items:center;justify-content:center
+}
+.hdr h1{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:clamp(19px,4vw,27px);font-weight:700;
+  color:var(--txt);margin-bottom:6px;line-height:1.4
+}
+.hdr p{font-family:'Noto Sans Arabic',sans-serif;font-size:13px;color:var(--txt3)}
+
+/* ── PROGRESS ── */
+.prog-row{display:flex;align-items:center;gap:14px;margin-bottom:1.25rem}
+.prog-bar{flex:1;height:5px;background:var(--surface3);border-radius:3px;overflow:hidden}
+.prog-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--accent) 0%,#8b70f8 55%,var(--teal) 100%);
+  border-radius:3px;transition:width .55s cubic-bezier(.4,0,.2,1)
+}
+.prog-lbl{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:12px;color:var(--txt3);font-weight:600;
+  white-space:nowrap;min-width:38px;text-align:left
+}
+
+/* ── STATS PILLS ── */
+.stats{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.pill{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 13px;border-radius:100px;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:12px;font-weight:600;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--txt2);box-shadow:var(--shad)
+}
+.dot{width:6px;height:6px;border-radius:50%}
+.pill.ok {border-color:rgba(26,117,53,.25);color:var(--green);background:var(--green-s)}
+.pill.no {border-color:rgba(184,50,50,.25); color:var(--red);  background:var(--red-s)}
+.pill.pd {border-color:var(--accent-m)}
+.pill.ok .dot{background:var(--green)} .pill.no .dot{background:var(--red)} .pill.pd .dot{background:var(--accent)}
+
+/* ── CARD ── */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:2rem 2.25rem;
+  margin-bottom:1.5rem;box-shadow:var(--shad);
+  animation:up .3s ease;transition:box-shadow .25s,border-color .25s
+}
+.card:hover{box-shadow:var(--shad-lg);border-color:var(--accent-m)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.badges{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap;align-items:center}
+.qnum{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--accent-l);border:1.5px solid var(--accent-m);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0
+}
+.bdg{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:11px;font-weight:600;padding:4px 11px;
+  border-radius:100px;border:1px solid transparent
+}
+.bdg-t{background:var(--teal-s);color:var(--teal);border-color:rgba(10,143,104,.2)}
+.bdg-s{background:var(--amber-s);color:var(--amber);border-color:rgba(138,82,0,.2)}
+
+/* ── CONTEXT BOX ── */
+.ctx{
+  background:var(--surface2);
+  border-right:3.5px solid var(--accent);
+  border-radius:0 var(--r-s) var(--r-s) 0;
+  padding:1rem 1.25rem;margin-bottom:1.25rem;
+  font-size:14px;line-height:1.9;color:var(--txt2)
+}
+.ctx-lbl{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:6px
+}
+
+/* ── DIAGRAM ── */
+.diag{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--r-s);padding:1.25rem 1rem;
+  margin-bottom:1.25rem;text-align:center
+}
+.diag svg{max-width:100%;height:auto}
+.diag-cap{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:11.5px;color:var(--txt3);margin-top:9px;
+  font-style:italic
+}
+
+/* ── QUESTION TEXT ── */
+.qtxt{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:16.5px;font-weight:700;
+  line-height:1.75;color:var(--txt);margin-bottom:1.5rem
+}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:13px;
+  padding:13px 16px;border-radius:var(--r-s);
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all .2s;background:var(--surface);
+  text-align:right;width:100%;
+  font-family:'Noto Naskh Arabic',serif
+}
+.opt:hover:not(:disabled){border-color:var(--border-h);background:var(--accent-l);transform:translateX(-2px)}
+.opt:disabled{cursor:not-allowed}
+.opt.ok  {background:var(--green-s);border-color:rgba(26,117,53,.4)}
+.opt.no  {background:var(--red-s);  border-color:rgba(184,50,50,.4)}
+.opt.dim {background:var(--green-s);border-color:rgba(26,117,53,.18);opacity:.7}
+.oltr{
+  min-width:30px;height:30px;border-radius:50%;
+  background:var(--surface2);border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:13px;font-weight:700;color:var(--txt2);
+  flex-shrink:0;transition:all .2s
+}
+.opt.ok  .oltr{background:var(--green);border-color:var(--green);color:#fff}
+.opt.no  .oltr{background:var(--red);  border-color:var(--red);  color:#fff}
+.opt.dim .oltr{background:var(--green);border-color:var(--green);color:#fff}
+.otxt{font-size:14.5px;line-height:1.7;color:var(--txt);padding-top:3px}
+.opt.ok  .otxt{color:var(--green);font-weight:600}
+.opt.no  .otxt{color:var(--red);  font-weight:600}
+.opt.dim .otxt{color:var(--green)}
+
+/* ── FEEDBACK ── */
+.fb{
+  margin-top:1.25rem;border-radius:var(--r-s);
+  overflow:hidden;display:none;animation:up .3s ease
+}
+.fb.show{display:block}
+.fb.fok{background:rgba(26,117,53,.05); border:1px solid rgba(26,117,53,.22)}
+.fb.fno{background:rgba(184,50,50,.05); border:1px solid rgba(184,50,50,.22)}
+.fb-hdr{display:flex;align-items:center;gap:10px;padding:14px 18px 10px}
+.fb-ico{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;flex-shrink:0
+}
+.fok .fb-ico{background:var(--green-s);color:var(--green)}
+.fno .fb-ico{background:var(--red-s);  color:var(--red)}
+.fb-ttl{font-family:'Noto Naskh Arabic',serif;font-size:15px;font-weight:700}
+.fok .fb-ttl{color:var(--green)} .fno .fb-ttl{color:var(--red)}
+.fb-body{padding:0 18px 18px}
+.slbl{
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:10.5px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--txt3);margin-bottom:12px
+}
+.steps{display:flex;flex-direction:column;gap:9px}
+.step{display:flex;gap:11px;align-items:flex-start}
+.snum{
+  min-width:24px;height:24px;border-radius:50%;
+  background:var(--accent-l);border:1px solid var(--accent-m);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:11px;font-weight:700;color:var(--accent);
+  flex-shrink:0;margin-top:2px
+}
+.stxt{
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:14px;line-height:1.8;color:var(--txt2)
+}
+.stxt strong{color:var(--txt);font-weight:700}
+.fm{
+  display:inline-block;background:var(--surface2);
+  border:1px solid var(--surface3);border-radius:5px;
+  padding:1px 9px;font-family:'Courier New',monospace;
+  font-size:12.5px;color:var(--amber);direction:ltr;margin:1px
+}
+.ans-hl{
+  margin-top:12px;padding:12px 16px;
+  background:var(--surface2);border-radius:var(--r-s);
+  border-right:3.5px solid var(--green);
+  font-family:'Noto Naskh Arabic',serif;
+  font-size:14px;line-height:1.8;color:var(--txt2)
+}
+.ans-hl strong{color:var(--green);font-weight:700}
+.div{height:1px;background:var(--border);margin:12px 0}
+
+/* ── NAV ── */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nbtn{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 24px;background:var(--surface);
+  border:1.5px solid var(--border);border-radius:var(--r-s);
+  color:var(--txt);cursor:pointer;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:14px;font-weight:600;
+  transition:all .2s;box-shadow:var(--shad)
+}
+.nbtn:hover:not(:disabled){background:var(--accent-l);border-color:var(--border-h)}
+.nbtn:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.nbtn.pr{background:var(--accent);border-color:var(--accent);color:#fff}
+.nbtn.pr:hover:not(:disabled){background:#3d31c8}
+.nlbl{font-family:'Noto Sans Arabic',sans-serif;font-size:13px;color:var(--txt3);font-weight:500}
+
+/* ── SCORE ── */
+.score{display:none;flex-direction:column;align-items:center;text-align:center;padding:3rem 1.5rem;animation:up .5s ease}
+.score.show{display:flex}
+.ring{
+  width:140px;height:140px;border-radius:50%;
+  background:var(--accent-l);border:3px solid var(--accent);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin-bottom:1.75rem;box-shadow:0 0 0 10px var(--accent-l)
+}
+.rnum{font-family:'Noto Sans Arabic',sans-serif;font-size:46px;font-weight:700;color:var(--accent);line-height:1}
+.rden{font-family:'Noto Sans Arabic',sans-serif;font-size:13px;color:var(--txt3);margin-top:3px}
+.sgrade{font-family:'Noto Naskh Arabic',serif;font-size:22px;font-weight:700;color:var(--txt);margin-bottom:8px}
+.smsg  {font-family:'Noto Naskh Arabic',serif;font-size:15px;color:var(--txt2);max-width:440px;line-height:1.85;margin-bottom:2rem}
+.sbreak{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;width:100%;max-width:480px;margin-bottom:2rem
+}
+.scard{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-s);padding:16px 12px;text-align:center;box-shadow:var(--shad)
+}
+.sval{font-family:'Noto Sans Arabic',sans-serif;font-size:28px;font-weight:700}
+.slb {font-family:'Noto Sans Arabic',sans-serif;font-size:11px;color:var(--txt3);margin-top:4px}
+.scard.c{border-color:rgba(26,117,53,.25)} .scard.c .sval{color:var(--green)}
+.scard.e{border-color:rgba(184,50,50,.25)} .scard.e .sval{color:var(--red)}
+.scard.p{border-color:var(--accent-m)}     .scard.p .sval{color:var(--accent)}
+.qdots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;max-width:380px}
+.qdot{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:11px;font-weight:700;border:1px solid transparent
+}
+.qdot.c{background:var(--green-s);border-color:rgba(26,117,53,.3);color:var(--green)}
+.qdot.e{background:var(--red-s);  border-color:rgba(184,50,50,.3); color:var(--red)}
+.rbtn{
+  padding:13px 40px;background:var(--accent);border:none;
+  border-radius:var(--r-s);color:#fff;
+  font-family:'Noto Sans Arabic',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .2s;box-shadow:0 4px 18px rgba(76,63,224,.28)
+}
+.rbtn:hover{background:#3d31c8;transform:translateY(-1px)}
+@media(max-width:600px){
+  .wrap{padding:1rem 1rem 4rem}
+  .card{padding:1.25rem}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+
+<div class="hdr">
+  <div class="hdr-icon">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <circle cx="15" cy="15" r="5.5" stroke="#4c3fe0" stroke-width="2"/>
+      <line x1="15" y1="2"  x2="15" y2="7"  stroke="#4c3fe0" stroke-width="2" stroke-linecap="round"/>
+      <line x1="15" y1="23" x2="15" y2="28" stroke="#4c3fe0" stroke-width="2" stroke-linecap="round"/>
+      <line x1="2"  y1="15" x2="7"  y2="15" stroke="#4c3fe0" stroke-width="2" stroke-linecap="round"/>
+      <line x1="23" y1="15" x2="28" y2="15" stroke="#4c3fe0" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="15" cy="15" r="2" fill="#4c3fe0"/>
+    </svg>
+  </div>
+  <h1>الغازات — مستوى الأولمبياد الكيميائي</h1>
+  <p>١٠ أسئلة تحليلية • صور توضيحية تفاعلية • تغذية راجعة تفصيلية</p>
+</div>
+
+<div class="prog-row">
+  <div class="prog-bar"><div class="prog-fill" id="prog" style="width:10%"></div></div>
+  <span class="prog-lbl" id="plbl">1 / 10</span>
+</div>
+
+<div class="stats" id="stats">
+  <div class="pill pd"><span class="dot"></span><span id="srem">10 متبقية</span></div>
+  <div class="pill ok" id="sok" style="display:none"><span class="dot"></span><span id="scok">0 صحيح</span></div>
+  <div class="pill no" id="sno" style="display:none"><span class="dot"></span><span id="scno">0 خطأ</span></div>
+</div>
+
+<div id="qa"></div>
+
+<div class="nav" id="nav">
+  <button class="nbtn" id="pb" onclick="go(-1)" disabled>→ السابق</button>
+  <span class="nlbl" id="nlbl">السؤال 1 من 10</span>
+  <button class="nbtn" id="nb" onclick="go(1)"  disabled>التالي ←</button>
+</div>
+
+<div class="score" id="sc">
+  <div class="ring"><div class="rnum" id="scn">0</div><div class="rden">من 10</div></div>
+  <div class="sgrade" id="scg"></div>
+  <div class="smsg"   id="scm"></div>
+  <div class="sbreak">
+    <div class="scard c"><div class="sval" id="scc">0</div><div class="slb">إجابات صحيحة</div></div>
+    <div class="scard e"><div class="sval" id="sce">0</div><div class="slb">إجابات خاطئة</div></div>
+    <div class="scard p"><div class="sval" id="scp">0%</div><div class="slb">نسبة الإتقان</div></div>
+  </div>
+  <div class="qdots" id="scd"></div>
+  <button class="rbtn" onclick="restart()">إعادة المحاولة من البداية</button>
+</div>
+
+</div><!-- /wrap -->
+<script>
+/* ═══════════════════════ SVG DIAGRAMS ═══════════════════════ */
+const D = {
+
+graham:`<svg viewBox="0 0 500 210" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#4c3fe0"/></marker>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#0a8f68"/></marker>
+  </defs>
+  <!-- tube body -->
+  <rect x="30" y="82" width="440" height="46" rx="23" fill="#f0f2f9" stroke="#c8cce8" stroke-width="1.5"/>
+  <!-- stoppers -->
+  <rect x="30"  y="79" width="22" height="52" rx="5" fill="#7880a8"/>
+  <rect x="448" y="79" width="22" height="52" rx="5" fill="#7880a8"/>
+  <!-- SO2 molecules (large blue) -->
+  <circle cx="82"  cy="105" r="9"   fill="#4c3fe0" opacity=".72"/>
+  <circle cx="112" cy="98"  r="8.5" fill="#4c3fe0" opacity=".62"/>
+  <circle cx="98"  cy="116" r="8"   fill="#4c3fe0" opacity=".55"/>
+  <circle cx="132" cy="110" r="8.5" fill="#4c3fe0" opacity=".68"/>
+  <circle cx="68"  cy="95"  r="7.5" fill="#4c3fe0" opacity=".5"/>
+  <!-- He molecules (tiny green) -->
+  <circle cx="395" cy="100" r="5"   fill="#0a8f68" opacity=".78"/>
+  <circle cx="372" cy="94"  r="5"   fill="#0a8f68" opacity=".68"/>
+  <circle cx="415" cy="110" r="5"   fill="#0a8f68" opacity=".72"/>
+  <circle cx="358" cy="106" r="4.5" fill="#0a8f68" opacity=".60"/>
+  <circle cx="432" cy="97"  r="5"   fill="#0a8f68" opacity=".65"/>
+  <circle cx="345" cy="95"  r="4.5" fill="#0a8f68" opacity=".55"/>
+  <!-- speed arrows -->
+  <line x1="150" y1="105" x2="192" y2="105" stroke="#4c3fe0" stroke-width="2.5" marker-end="url(#a1)"/>
+  <line x1="330" y1="105" x2="220" y2="105" stroke="#0a8f68" stroke-width="2.5" marker-end="url(#a2)"/>
+  <!-- rate labels below arrow -->
+  <text x="168" y="144" font-family="'Noto Sans Arabic',sans-serif" font-size="12" fill="#4c3fe0" font-weight="700" text-anchor="middle">3 mL/s</text>
+  <text x="278" y="144" font-family="'Noto Sans Arabic',sans-serif" font-size="12" fill="#0a8f68" font-weight="700" text-anchor="middle">12 mL/s</text>
+  <!-- molecule labels top -->
+  <text x="98"  y="68" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#4c3fe0" font-weight="700" text-anchor="middle">SO₂</text>
+  <text x="98"  y="57" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#8890b5" text-anchor="middle">M = 64 g/mol</text>
+  <text x="395" y="68" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#0a8f68" font-weight="700" text-anchor="middle">غاز ؟</text>
+  <text x="395" y="57" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#8890b5" text-anchor="middle">M = ؟</text>
+  <!-- opening label -->
+  <line x1="206" y1="68" x2="206" y2="80" stroke="#b83232" stroke-width="1.5"/>
+  <circle cx="206" cy="105" r="4" fill="none" stroke="#b83232" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="206" y="60" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#b83232" text-anchor="middle" font-weight="600">فتحة التدفق</text>
+  <!-- bottom note -->
+  <text x="250" y="185" font-family="'Noto Naskh Arabic',serif" font-size="11" fill="#8890b5" text-anchor="middle">درجة حرارة ثابتة — أي الغازَين أسرع وما كتلته المولية؟</text>
+</svg>`,
+
+barometer:`<svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hgg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7080c0"/><stop offset="100%" stop-color="#9098d0"/>
+    </linearGradient>
+    <marker id="ad" markerWidth="8" markerHeight="8" refX="4" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#b83232"/></marker>
+  </defs>
+  <!-- mercury tray -->
+  <ellipse cx="180" cy="268" rx="88" ry="24" fill="#9098cc" stroke="#7880b0" stroke-width="1"/>
+  <rect x="92" y="244" width="176" height="26" fill="#9098cc"/>
+  <ellipse cx="180" cy="244" rx="88" ry="13" fill="#7880b8"/>
+  <!-- glass tube outer -->
+  <rect x="160" y="38" width="40" height="212" rx="7" fill="#edf0fb" stroke="#c8cce8" stroke-width="1.5"/>
+  <!-- vacuum region -->
+  <rect x="163" y="41"  width="34" height="80" rx="5" fill="#f5f8ff"/>
+  <text x="180" y="88" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#9099b8" text-anchor="middle">فراغ</text>
+  <!-- mercury column -->
+  <rect x="163" y="121" width="34" height="130" rx="4" fill="url(#hgg)"/>
+  <!-- dimension bracket -->
+  <line x1="210" y1="121" x2="210" y2="251" stroke="#4c3fe0" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="205" y1="121" x2="215" y2="121" stroke="#4c3fe0" stroke-width="1.5"/>
+  <line x1="205" y1="251" x2="215" y2="251" stroke="#4c3fe0" stroke-width="1.5"/>
+  <text x="228" y="191" font-family="'Noto Sans Arabic',sans-serif" font-size="14" fill="#4c3fe0" font-weight="700">720</text>
+  <text x="224" y="205" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#4c3fe0">mm Hg</text>
+  <!-- atm pressure down arrows -->
+  <line x1="65"  y1="222" x2="93"  y2="244" stroke="#b83232" stroke-width="2" marker-end="url(#ad)"/>
+  <line x1="105" y1="212" x2="99"  y2="235" stroke="#b83232" stroke-width="2" marker-end="url(#ad)"/>
+  <line x1="290" y1="222" x2="268" y2="244" stroke="#b83232" stroke-width="2" marker-end="url(#ad)"/>
+  <text x="40"  y="218" font-family="'Noto Naskh Arabic',serif" font-size="12" fill="#b83232" font-weight="700">الضغط الجوي</text>
+  <!-- density label -->
+  <text x="180" y="285" font-family="'Noto Sans Arabic',sans-serif" font-size="11" fill="#4a5272" text-anchor="middle">زئبق Hg</text>
+  <text x="180" y="298" font-family="'Noto Sans Arabic',sans-serif" font-size="9.5" fill="#8890b5" text-anchor="middle">ρ = 13 600 kg/m³</text>
+  <text x="180" y="26"  font-family="'Noto Naskh Arabic',serif" font-size="12" fill="#4a5272" text-anchor="middle" font-weight="700">بارومتر زئبقي</text>
+  <!-- water comparison question -->
+  <rect x="20" y="305" width="320" height="1" fill="#e4e8f4"/>
+  <text x="180" y="316" font-family="'Noto Naskh Arabic',serif" font-size="11" fill="#8a5200" text-anchor="middle" font-weight="700">لو استُبدل الزئبق بالماء (ρ=1000 kg/m³) — ما الارتفاع؟</text>
+</svg>`,
+
+manometer:`<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mhg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8090cc"/><stop offset="100%" stop-color="#6070b0"/>
+    </linearGradient>
+    <marker id="ma" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#0a8f68"/></marker>
+  </defs>
+  <!-- flask -->
+  <ellipse cx="62" cy="148" rx="48" ry="58" fill="#edf0fb" stroke="#4c3fe0" stroke-width="1.5"/>
+  <rect x="47" y="90" width="30" height="20" rx="4" fill="#edf0fb" stroke="#4c3fe0" stroke-width="1.5"/>
+  <!-- gas label in flask -->
+  <text x="62" y="142" font-family="'Noto Sans Arabic',sans-serif" font-size="12" fill="#4c3fe0" text-anchor="middle" font-weight="700">غاز</text>
+  <text x="62" y="158" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#7880a8" text-anchor="middle">مجهول</text>
+  <!-- connecting pipe -->
+  <rect x="77" y="93" width="62" height="11" rx="5" fill="#c8cce8"/>
+  <!-- U-tube left arm -->
+  <rect x="134" y="94" width="20" height="148" rx="10" fill="#f0f2f9" stroke="#c8cce8" stroke-width="1.5"/>
+  <!-- U-tube bottom -->
+  <path d="M134,240 Q144,275 168,275 Q192,275 202,240" fill="none" stroke="#c8cce8" stroke-width="20" stroke-linecap="round"/>
+  <!-- U-tube right arm -->
+  <rect x="192" y="94" width="20" height="148" rx="10" fill="#f0f2f9" stroke="#c8cce8" stroke-width="1.5"/>
+  <!-- mercury left (higher by 40mm visual) -->
+  <rect x="136" y="126" width="16" height="112" rx="4" fill="url(#mhg)"/>
+  <!-- mercury right (lower) -->
+  <rect x="194" y="166" width="16" height="72"  rx="4" fill="url(#mhg)"/>
+  <!-- mercury bottom -->
+  <path d="M136,238 Q144,267 168,267 Q192,267 210,238" fill="url(#mhg)"/>
+  <!-- 40mm difference bracket -->
+  <line x1="222" y1="126" x2="222" y2="166" stroke="#b83232" stroke-width="1.8"/>
+  <line x1="217" y1="126" x2="227" y2="126" stroke="#b83232" stroke-width="1.5"/>
+  <line x1="217" y1="166" x2="227" y2="166" stroke="#b83232" stroke-width="1.5"/>
+  <text x="232" y="150" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#b83232" font-weight="700">40</text>
+  <text x="230" y="163" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#b83232">mm</text>
+  <!-- atm arrows right arm -->
+  <line x1="272" y1="80" x2="215" y2="102" stroke="#0a8f68" stroke-width="1.8" marker-end="url(#ma)"/>
+  <line x1="284" y1="94" x2="216" y2="115" stroke="#0a8f68" stroke-width="1.8" marker-end="url(#ma)"/>
+  <text x="290" y="76" font-family="'Noto Sans Arabic',sans-serif" font-size="10.5" fill="#0a8f68" font-weight="700">P_atm = 760 mmHg</text>
+  <!-- arm labels -->
+  <text x="144" y="116" font-family="'Noto Sans Arabic',sans-serif" font-size="9" fill="#4c3fe0" font-weight="700" text-anchor="middle">P_gas</text>
+  <text x="202" y="116" font-family="'Noto Sans Arabic',sans-serif" font-size="9" fill="#0a8f68" font-weight="700" text-anchor="middle">P_atm</text>
+  <!-- key insight box -->
+  <rect x="285" y="155" width="145" height="58" rx="8" fill="#fff8ec" stroke="#e8c97a" stroke-width="1"/>
+  <text x="357" y="172" font-family="'Noto Naskh Arabic',serif" font-size="11" fill="#8a5200" text-anchor="middle" font-weight="700">الجانب الأيسر أعلى</text>
+  <text x="357" y="186" font-family="'Noto Naskh Arabic',serif" font-size="11" fill="#8a5200" text-anchor="middle">← الغاز أضعف من الجو</text>
+  <text x="357" y="200" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#8a5200" text-anchor="middle">P_gas = P_atm − 40</text>
+  <!-- title -->
+  <text x="220" y="290" font-family="'Noto Naskh Arabic',serif" font-size="12" fill="#4a5272" text-anchor="middle" font-weight="700">مانومتر مفتوح الطرف</text>
+</svg>`,
+
+diffusion:`<svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="dn1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#4c3fe0"/></marker>
+    <marker id="dn2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#0a8f68"/></marker>
+  </defs>
+  <!-- tube -->
+  <rect x="22" y="78" width="476" height="50" rx="25" fill="#f0f2f9" stroke="#c8cce8" stroke-width="1.5"/>
+  <rect x="22"  y="75" width="25" height="56" rx="6" fill="#7880a8"/>
+  <rect x="473" y="75" width="25" height="56" rx="6" fill="#7880a8"/>
+  <!-- NH3 molecules (small blue) -->
+  <circle cx="78"  cy="103" r="6.5" fill="#4c3fe0" opacity=".72"/>
+  <circle cx="108" cy="96"  r="6"   fill="#4c3fe0" opacity=".62"/>
+  <circle cx="92"  cy="114" r="5.5" fill="#4c3fe0" opacity=".55"/>
+  <circle cx="124" cy="107" r="6"   fill="#4c3fe0" opacity=".68"/>
+  <circle cx="62"  cy="94"  r="5.5" fill="#4c3fe0" opacity=".5"/>
+  <!-- HCl molecules (bigger green) -->
+  <circle cx="412" cy="100" r="9.5" fill="#0a8f68" opacity=".7"/>
+  <circle cx="438" cy="111" r="9"   fill="#0a8f68" opacity=".65"/>
+  <circle cx="455" cy="92"  r="8.5" fill="#0a8f68" opacity=".6"/>
+  <circle cx="393" cy="113" r="8.5" fill="#0a8f68" opacity=".58"/>
+  <circle cx="427" cy="88"  r="9"   fill="#0a8f68" opacity=".62"/>
+  <!-- NH3 arrow (long - moves more) -->
+  <line x1="143" y1="103" x2="322" y2="103" stroke="#4c3fe0" stroke-width="3" marker-end="url(#dn1)"/>
+  <!-- HCl arrow (shorter) -->
+  <line x1="378" y1="103" x2="258" y2="103" stroke="#0a8f68" stroke-width="3" marker-end="url(#dn2)"/>
+  <!-- question mark ring -->
+  <line x1="322" y1="70" x2="322" y2="76" stroke="#b83232" stroke-width="1.5"/>
+  <circle cx="322" cy="103" r="11" fill="#fff" stroke="#b83232" stroke-width="2"/>
+  <text x="322" y="108" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#b83232" font-weight="700" text-anchor="middle">؟</text>
+  <text x="322" y="62" font-family="'Noto Naskh Arabic',serif" font-size="10.5" fill="#b83232" text-anchor="middle" font-weight="700">حلقة NH₄Cl البيضاء</text>
+  <!-- top labels -->
+  <text x="90"  y="64" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#4c3fe0" font-weight="700" text-anchor="middle">NH₃</text>
+  <text x="90"  y="53" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#8890b5" text-anchor="middle">M=17 g/mol</text>
+  <text x="430" y="64" font-family="'Noto Sans Arabic',sans-serif" font-size="13" fill="#0a8f68" font-weight="700" text-anchor="middle">HCl</text>
+  <text x="430" y="53" font-family="'Noto Sans Arabic',sans-serif" font-size="10" fill="#8890b5" text-anchor="middle">M=36.5 g/mol</text>
+  <!-- distance markers bottom -->
+  <line x1="47" y1="148" x2="322" y2="148" stroke="#4c3fe0" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="47"  y1="143" x2="47"  y2="153" stroke="#4c3fe0" stroke-width="1.5"/>
+  <line x1="322" y1="143" x2="322" y2="153" stroke="#4c3fe0" stroke-width="1.5"/>
+  <text x="185" y="164" font-family="'Noto Sans Arabic',sans-serif" font-size="11" fill="#4c3fe0" text-anchor="middle" font-weight="600">مسافة NH₃ = ؟</text>
+  <line x1="322" y1="148" x2="473" y2="148" stroke="#0a8f68" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <line x1="473" y1="143" x2="473" y2="153" stroke="#0a8f68" stroke-width="1.5"/>
+  <text x="398" y="164" font-family="'Noto Sans Arabic',sans-serif" font-size="11" fill="#0a8f68" text-anchor="middle" font-weight="600">مسافة HCl = ؟</text>
+  <!-- total label -->
+  <text x="260" y="190" font-family="'Noto Naskh Arabic',serif" font-size="11" fill="#7880a8" text-anchor="middle">الطول الكلي = 100 سم — الغازان يُطلَقان في نفس الوقت</text>
+</svg>`
+
+}; /* end D */
+
+/* ═══════════════════════ QUESTIONS ═══════════════════════ */
+const Q=[
+{
+  topic:"قانون جراهام",skill:"تحليل كمي",
+  diag:D.graham, dcap:"الشكل: تدفق SO₂ (بطيء) وغاز مجهول (سريع) عبر فتحة — استخدم الصورة لتحديد الكتلة المولية",
+  ctx:"في مختبر الكيمياء، وضع الطالب عمر عينتين من غازَين في جهاز قياس التدفق عند درجة حرارة ثابتة 25°م. يتدفق SO₂ (م.م = 64 جم/مول) بمعدل 3 مل/ث، والغاز المجهول بمعدل 12 مل/ث كما يوضح الشكل.",
+  q:"ما الكتلة المولية للغاز المجهول؟",
+  opts:["4 جم/مول","8 جم/مول","16 جم/مول","256 جم/مول"],
+  ans:0,
+  fbc:"ممتاز! تطبيق صحيح تام لقانون جراهام.",
+  fbw:"من الشكل: الغاز المجهول أسرع بـ 4 مرات. طبّق: (Rate_A/Rate_B)² = M_B/M_A",
+  steps:[
+    {t:"من الشكل: معدل الغاز المجهول = 12 مل/ث، معدل SO₂ = 3 مل/ث."},
+    {t:"قانون جراهام: <span class='fm'>Rate_A / Rate_B = √(M_B / M_A)</span>"},
+    {t:"النسبة: <span class='fm'>12 / 3 = 4</span> → ربّع الطرفين: <span class='fm'>16 = M_SO₂ / M</span>"},
+    {t:"الحل: <span class='fm'>M = 64 / 16 = <strong>4 جم/مول</strong></span>"}
+  ],
+  note:"الغاز المجهول هو الهيليوم He. من الشكل يتضح أن السهم الأخضر أطول وهذا يعكس السرعة الأعلى للغاز الأخف."
+},
+{
+  topic:"نظرية الحركة الجزيئية",skill:"استنباط مفاهيمي",
+  ctx:"وجدت الطالبة ليلى أن عينتين من N₂ (28 جم/مول) وH₂ (2 جم/مول) عند درجة حرارة 300 كلفن لهما متوسط طاقة حركية متماثل تماماً.",
+  q:"ما الاستنتاج الصحيح؟",
+  opts:[
+    "جزيئات N₂ وH₂ تتحرك بالسرعة المتجهة نفسها",
+    "جزيئات H₂ الأخف تتحرك بسرعة متجهة متوسطة أعلى بكثير من N₂",
+    "درجة الحرارة لا تؤثر في متوسط الطاقة الحركية للجزيئات",
+    "N₂ الأثقل لها طاقة حركية فردية أعلى لأن كتلتها أكبر"
+  ],
+  ans:1,
+  fbc:"تحليل ممتاز! استوعبت العلاقة بين الكتلة والسرعة عند ثبات KE.",
+  fbw:"راجع: KE = ½mv². عند تساوي KE لغازَين، الجسيم الأخف يتحرك أسرع حتماً.",
+  steps:[
+    {t:"معادلة الطاقة الحركية: <span class='fm'>KE = ½mv²</span>"},
+    {t:"درجة الحرارة متساوية → متوسط KE متساوٍ للغازَين."},
+    {t:"كتلة H₂ = 2، كتلة N₂ = 28 → N₂ أثقل بـ 14 مرة."},
+    {t:"لتحقيق التساوي: <span class='fm'>½(2)v²_H₂ = ½(28)v²_N₂</span>"},
+    {t:"النتيجة: <span class='fm'>v_H₂ / v_N₂ = √14 ≈ <strong>3.74</strong></span>"}
+  ],
+  note:"جزيئات H₂ أسرع بـ 3.74 مرة من N₂ عند نفس الحرارة — جوهر العلاقة بين الكتلة والسرعة في نظرية الحركة الجزيئية."
+},
+{
+  topic:"الغاز الحقيقي vs المثالي",skill:"تحليل الظروف",
+  ctx:"في مصنع صناعي، يُخزَّن البروبان C₃H₈ تحت ضغط مرتفع جداً. لاحظ المشغّل أن حسابات قانون الغاز المثالي تختلف كثيراً عن القياسات الفعلية.",
+  q:"ما السبب الأكثر احتمالاً لانحراف البروبان عن السلوك المثالي؟",
+  opts:[
+    "لأن درجة حرارة المصنع مرتفعة جداً مما يُبطل القانون",
+    "لأن الضغط المرتفع يُجبر الجزيئات على التقارب فيصبح حجمها غير قابل للإهمال وتظهر قوى التجاذب",
+    "لأن البروبان غاز قطبي يحمل شحنات كهربائية",
+    "لأن قانون الغاز المثالي لا ينطبق إلا على الغازات ثنائية الذرة"
+  ],
+  ans:1,
+  fbc:"صحيح! فهمت متى ينهار نموذج الغاز المثالي.",
+  fbw:"الانحراف يحدث عند ارتفاع الضغط أو انخفاض درجة الحرارة. راجع افتراضَي الغاز المثالي.",
+  steps:[
+    {t:"الغاز المثالي يفترض: (1) حجم الجسيمات ≈ صفر، (2) لا توجد قوى تجاذب."},
+    {t:"عند الضغط المرتفع: الجزيئات تتقارب بشكل كبير جداً."},
+    {t:"نتيجة (أ): الحجم الفعلي للجزيئات لا يمكن إهماله → ينكسر الافتراض الأول."},
+    {t:"نتيجة (ب): قوى التجاذب بين الجزيئات تصبح فعّالة → ينكسر الافتراض الثاني."},
+    {t:"البروبان جزيء عضوي كبير نسبياً → انحرافه أوضح عند الضغط العالي."}
+  ],
+  note:"البروبان يتحول إلى سائل تحت ضغط كافٍ — هذا مبدأ عمل أسطوانات الغاز المنزلية."
+},
+{
+  topic:"البارومتر والضغط",skill:"تطبيق رياضي",
+  diag:D.barometer, dcap:"الشكل: بارومتر زئبقي — عمود الزئبق 720 ملم. ماذا لو استُبدل بالماء؟",
+  ctx:"قاس الطالب خالد ارتفاع عمود الزئبق في بارومتر فوجده 720 ملم. كثافة الزئبق = 13600 كجم/م³، كثافة الماء = 1000 كجم/م³. يريد معرفة الارتفاع المعادل لو استُبدل الزئبق بالماء.",
+  q:"ما الارتفاع التقريبي لعمود الماء الذي يعادل نفس الضغط؟",
+  opts:["0.98 متر","9.79 متر","52.9 متر","97.9 متر"],
+  ans:1,
+  fbc:"ممتاز! حسبت الارتفاع بشكل صحيح باستخدام نسبة الكثافتين.",
+  fbw:"من الشكل: الزئبق أكثف بكثير من الماء → عمود الماء المعادل سيكون أطول بكثير. استخدم: h_ماء = h_Hg × (ρ_Hg/ρ_ماء)",
+  steps:[
+    {t:"مبدأ: <span class='fm'>P = ρgh</span> — لتساوي الضغطَين:"},
+    {t:"<span class='fm'>ρ_Hg × h_Hg = ρ_H₂O × h_H₂O</span>"},
+    {t:"إذن: <span class='fm'>h_ماء = h_Hg × (ρ_Hg / ρ_H₂O)</span>"},
+    {t:"تعويض: <span class='fm'>h = 0.720 × (13600/1000) = 0.720 × 13.6</span>"},
+    {t:"النتيجة: <span class='fm'>h ≈ <strong>9.79 متر</strong></span>"}
+  ],
+  note:"هذا يفسر لماذا استخدم تورّيشيلي الزئبق عام 1643م — الماء يتطلب أنبوبة طولها ~10 أمتار وهو غير عملي!"
+},
+{
+  topic:"المانومتر وقراءة الضغط",skill:"تحليل تجريبي",
+  diag:D.manometer, dcap:"الشكل: مانومتر مفتوح الطرف — الجانب الأيسر (جانب الغاز) أعلى بـ 40 ملم",
+  ctx:"وصل الطالب محمد دورقاً بمانومتر مفتوح الطرف. من الشكل: مستوى الزئبق في ذراع الغاز أعلى من ذراع الهواء الجوي بمقدار 40 ملم. الضغط الجوي = 760 ملم زئبق.",
+  q:"ما ضغط الغاز في الدورق؟",
+  opts:["800 ملم زئبق","760 ملم زئبق","720 ملم زئبق","40 ملم زئبق"],
+  ans:2,
+  fbc:"قراءة صحيحة تماماً للمانومتر!",
+  fbw:"من الشكل: الزئبق في جانب الغاز أعلى → الغاز يدفع الزئبق للأعلى من جهته → ضغطه أقل من الجوي.",
+  steps:[
+    {t:"من الشكل: الجانب الأيسر (غاز) أعلى من الجانب الأيمن (جوي)."},
+    {t:"الزئبق يرتفع نحو الضغط الأقل → الغاز ضغطه أقل من الجوي."},
+    {t:"المعادلة: <span class='fm'>P_gas = P_atm − P_Hg</span>"},
+    {t:"تعويض: <span class='fm'>P_gas = 760 − 40 = <strong>720 ملم زئبق</strong></span>"}
+  ],
+  note:"القاعدة: ارتفع الزئبق نحو الغاز ← الغاز أقل ضغطاً. لو ارتفع نحو الجو ← الغاز أعلى ضغطاً."
+},
+{
+  topic:"الانتشار التفاضلي",skill:"تطبيق هندسي-حسابي",
+  diag:D.diffusion, dcap:"الشكل: انتشار NH₃ وHCl في أنبوبة 100 سم — النسبة في أطوال الأسهم تعكس نسبة السرعات",
+  ctx:"في التجربة الكلاسيكية الموضحة في الشكل، وُضع NH₃ (م.م=17) وHCl (م.م=36.5) في طرفَي أنبوبة 100 سم. سيتقابلان مكوِّنَين حلقة بيضاء من NH₄Cl.",
+  q:"على أي مسافة من طرف الأمونيا ستتكوّن الحلقة البيضاء؟",
+  opts:["50 سم (المنتصف)","41 سم","60 سم","75 سم"],
+  ans:2,
+  fbc:"حساب دقيق! لاحظت من الشكل أن سهم NH₃ أطول وطبّقت قانون جراهام بشكل صحيح.",
+  fbw:"من الشكل: سهم NH₃ أطول ← ينتشر أسرع. احسب النسبة أولاً ثم المسافة.",
+  steps:[
+    {t:"من الشكل: NH₃ ينتشر بسهم أطول ← يتحرك أسرع لأنه أخف."},
+    {t:"نسبة السرعات: <span class='fm'>Rate(NH₃)/Rate(HCl) = √(36.5/17) ≈ 1.465</span>"},
+    {t:"إجمالي الأجزاء = 1.465 + 1 = 2.465"},
+    {t:"مسافة NH₃ = <span class='fm'>100 × (1.465/2.465) ≈ 59.5 ≈ <strong>60 سم</strong></span>"},
+    {t:"مسافة HCl = 100 − 60 = 40 سم → الحلقة قريبة من طرف HCl."}
+  ],
+  note:"الحلقة لا تتشكل في المنتصف! موقعها يتناسب مع نسبة سرعتَي الانتشار — وهذا ما يثبت قانون جراهام تجريبياً."
+},
+{
+  topic:"خواص الغازات",skill:"تحليل متعدد المتغيرات",
+  ctx:"يضغط الطالب يوسف كمية ثابتة من الغاز إلى نصف حجمها الأصلي مع إبقاء درجة الحرارة ثابتة.",
+  q:"ماذا يحدث للكثافة والضغط معاً؟",
+  opts:[
+    "الكثافة تتضاعف والضغط يتضاعف",
+    "الكثافة تتضاعف والضغط يبقى ثابتاً",
+    "الكثافة تنخفض للنصف والضغط يتضاعف",
+    "كلاهما يبقى ثابتاً لأن الكتلة لم تتغير"
+  ],
+  ans:0,
+  fbc:"تفكير سليم! ربطت الكثافة والضغط وتغيّر الحجم بشكل صحيح.",
+  fbw:"الكثافة = كتلة/حجم. تناصف الحجم مع ثبات الكتلة → ماذا يحدث؟",
+  steps:[
+    {t:"<strong>الكثافة:</strong> <span class='fm'>ρ = m/V</span>. الكتلة ثابتة، V أصبح V/2"},
+    {t:"إذن: <span class='fm'>ρ_جديد = m/(V/2) = 2ρ</span> ← <strong>تتضاعف</strong> ✓"},
+    {t:"<strong>الضغط:</strong> قانون بويل (T ثابتة): <span class='fm'>P₁V₁ = P₂V₂</span>"},
+    {t:"إذن: <span class='fm'>P₂ = P₁ × (V₁/V₂) = 2P₁</span> ← <strong>يتضاعف</strong> ✓"}
+  ],
+  note:"كلاهما يتضاعف. هذا يُجسّد خاصيتَي الكثافة المنخفضة والقابلية للانضغاط معاً."
+},
+{
+  topic:"التصادمات المرنة والطاقة",skill:"نقد وتقييم نظري",
+  ctx:"تجادل طالبان: قال الأول إن جزيء غاز يفقد طاقته عند الاصطدام بجدار الوعاء فتنخفض درجة الحرارة تدريجياً. وردّت الثانية بأن هذا مخالف لنظرية الحركة الجزيئية.",
+  q:"من المُصيب في الجدال؟",
+  opts:[
+    "الأول مُصيب؛ كل تصادم يحوّل جزءاً من الطاقة إلى حرارة في الجدار",
+    "الثانية مُصيبة؛ التصادمات في الغاز المثالي مرنة والطاقة الحركية الكلية تُحفظ",
+    "كلاهما مخطئ؛ الطاقة تتحول إلى طاقة وضع",
+    "الأول مُصيب فقط في الغازات الحقيقية والثانية فقط في المثالية"
+  ],
+  ans:1,
+  fbc:"فهم عميق لافتراضات نظرية الحركة الجزيئية!",
+  fbw:"الافتراض الثاني للنظرية: التصادمات مرنة. في التصادم المرن: ΣKE_قبل = ΣKE_بعد.",
+  steps:[
+    {t:"التصادم المرن: لا تُفقد طاقة حركية، بل تنتقل بين المتصادمَين."},
+    {t:"الافتراض الثاني للنظرية الجزيئية: تصادمات الغاز المثالي مرنة."},
+    {t:"في التصادم المرن: <span class='fm'>ΣKE_قبل = ΣKE_بعد</span> ← المجموع ثابت."},
+    {t:"لا تنخفض درجة الحرارة — فقط تنتقل الطاقة بين الجسيمات."}
+  ],
+  note:"في الغازات الحقيقية توجد تصادمات غير مرنة جزئياً، لكن تأثيرها ضئيل في الظروف العادية."
+},
+{
+  topic:"وحدات الضغط والتحويل",skill:"تطبيق رياضي",
+  ctx:"قرأ الطالب فيصل في تقرير علمي أن ضغط غاز داخل مفاعل بلغ 2.5 ضغط جوي. يريد تحويل القيمة إلى ثلاث وحدات مختلفة.",
+  q:"ما القيم الصحيحة بالترتيب: كيلوباسكال، ملم زئبق، بار؟",
+  opts:[
+    "253.3 kPa | 1900 mmHg | 2.53 bar",
+    "101.3 kPa | 760 mmHg | 1.01 bar",
+    "25.3 kPa | 190 mmHg | 0.25 bar",
+    "2531 kPa | 19000 mmHg | 25.3 bar"
+  ],
+  ans:0,
+  fbc:"تحويل دقيق لوحدات الضغط!",
+  fbw:"استخدم: 1 atm = 101.325 kPa = 760 mmHg = 1.01325 bar، ثم اضرب كلاً منها في 2.5.",
+  steps:[
+    {t:"العلاقة الأساسية: <span class='fm'>1 atm = 101.325 kPa = 760 mmHg = 1.01325 bar</span>"},
+    {t:"كيلوباسكال: <span class='fm'>2.5 × 101.325 = <strong>253.3 kPa</strong></span>"},
+    {t:"ملم زئبق: <span class='fm'>2.5 × 760 = <strong>1900 mmHg</strong></span>"},
+    {t:"بار: <span class='fm'>2.5 × 1.01325 ≈ <strong>2.53 bar</strong></span>"}
+  ],
+  note:"احفظ: 1 atm = 76 cmHg = 760 mmHg = 760 torr = 1.01325 bar = 101325 Pa = 101.325 kPa."
+},
+{
+  topic:"تكامل مفاهيم الغاز الحقيقي",skill:"استنباط متكامل",
+  ctx:"في يوم شاتٍ بارد جداً، لاحظت المهندسة نورة أن أسطوانة غاز البروبان المحمولة توقفت عن إخراج الغاز رغم أنها لا تزال ثقيلة.",
+  q:"ما التفسير الكيميائي الصحيح بالاستناد إلى مفاهيم الغاز الحقيقي؟",
+  opts:[
+    "تجمّد البروبان إلى مادة صلبة عند البرودة الشديدة",
+    "انخفاض درجة الحرارة أضعف الطاقة الحركية فتقاربت الجزيئات بفعل قوى التجاذب وتكثّف البروبان إلى سائل لا يخرج من الصمام",
+    "البروبان غاز مثالي فلا تؤثر درجة الحرارة في حالته",
+    "الضغط الجوي المرتفع في الطقس البارد منع خروج الغاز"
+  ],
+  ans:1,
+  fbc:"تحليل ممتاز يربط النظرية بالواقع التطبيقي!",
+  fbw:"البروبان غاز حقيقي. ما الذي يحدث لقوى التجاذب بين جزيئاته عند انخفاض طاقتها الحركية؟",
+  steps:[
+    {t:"البروبان C₃H₈ غاز حقيقي ينحرف عن السلوك المثالي."},
+    {t:"عند انخفاض T: <span class='fm'>KE = ½mv²</span> تنخفض → جزيئات أبطأ."},
+    {t:"قوى التجاذب بين الجزيئات تصبح أقوى نسبياً من حركتها العشوائية."},
+    {t:"عند برودة كافية: قوى التجاذب تتغلب → <strong>تكثّف إلى سائل</strong>."},
+    {t:"الصمام مُصمَّم لإخراج الغاز لا السائل → توقف التدفق."}
+  ],
+  note:"هذا مبدأ عمل أسطوانات الغاز المنزلية: بروبان سائل تحت ضغط. الحل العملي: تدفئة الأسطوانة برفق."
+}
+];
+
+/* ═══════════════════════ STATE ═══════════════════════ */
+let cur=0, ans=new Array(Q.length).fill(null);
+const L=['أ','ب','ج','د'];
+
+function render(){
+  const q=Q[cur], done=ans[cur]!==null;
+  document.getElementById('prog').style.width=((cur+1)/Q.length*100)+'%';
+  document.getElementById('plbl').textContent=`${cur+1} / ${Q.length}`;
+  document.getElementById('nlbl').textContent=`السؤال ${cur+1} من ${Q.length}`;
+  document.getElementById('pb').disabled=cur===0;
+  const nb=document.getElementById('nb'), last=cur===Q.length-1;
+  nb.disabled=!done;
+  nb.textContent=(last&&done)?'عرض النتيجة النهائية ←':'التالي ←';
+  nb.className=(last&&done)?'nbtn pr':'nbtn';
+  updateStats();
+
+  let h=`<div class="card">
+    <div class="badges">
+      <div class="qnum">${cur+1}</div>
+      <span class="bdg bdg-t">${q.topic}</span>
+      <span class="bdg bdg-s">${q.skill}</span>
+    </div>`;
+  if(q.ctx) h+=`<div class="ctx"><div class="ctx-lbl">سياق المسألة</div>${q.ctx}</div>`;
+  if(q.diag) h+=`<div class="diag">${q.diag}<div class="diag-cap">${q.dcap}</div></div>`;
+  h+=`<div class="qtxt">${q.q}</div><div class="opts">`;
+  q.opts.forEach((o,i)=>{
+    let c='opt';
+    if(done){
+      if(i===q.ans) c='opt dim';
+      if(i===ans[cur]&&i===q.ans) c='opt ok';
+      if(i===ans[cur]&&i!==q.ans) c='opt no';
+    }
+    h+=`<button class="${c}" onclick="pick(${i})" ${done?'disabled':''}>
+      <div class="oltr">${L[i]}</div><div class="otxt">${o}</div>
+    </button>`;
+  });
+  h+=`</div>`;
+  if(done){
+    const ok=ans[cur]===q.ans;
+    h+=`<div class="fb show ${ok?'fok':'fno'}">
+      <div class="fb-hdr">
+        <div class="fb-ico">${ok?'✓':'✗'}</div>
+        <div class="fb-ttl">${ok?q.fbc:q.fbw}</div>
+      </div>
+      <div class="fb-body">
+        <div class="div"></div>
+        <div class="slbl">طريقة الحل خطوة بخطوة</div>
+        <div class="steps">`;
+    q.steps.forEach((s,i)=>{
+      h+=`<div class="step"><div class="snum">${i+1}</div><div class="stxt">${s.t}</div></div>`;
+    });
+    h+=`</div>`;
+    if(q.note) h+=`<div class="ans-hl"><strong>الإجابة والتحليل: </strong>${q.note}</div>`;
+    h+=`</div></div>`;
+  }
+  h+=`</div>`;
+  document.getElementById('qa').innerHTML=h;
+}
+
+function pick(i){
+  if(ans[cur]!==null)return;
+  ans[cur]=i; render();
+}
+function go(d){
+  if(d===1&&cur===Q.length-1&&ans[cur]!==null){showScore();return;}
+  cur=Math.max(0,Math.min(Q.length-1,cur+d)); render();
+}
+function updateStats(){
+  const done=ans.filter(a=>a!==null).length;
+  const ok=ans.filter((a,i)=>a===Q[i].ans).length;
+  const no=done-ok, rem=Q.length-done;
+  document.getElementById('srem').textContent=`${rem} متبقية`;
+  const sp=document.getElementById('sok'), np=document.getElementById('sno');
+  sp.style.display=ok>0?'flex':'none'; np.style.display=no>0?'flex':'none';
+  document.getElementById('scok').textContent=`${ok} صحيح`;
+  document.getElementById('scno').textContent=`${no} خطأ`;
+}
+function showScore(){
+  const ok=ans.filter((a,i)=>a===Q[i].ans).length;
+  const no=Q.length-ok, pct=Math.round(ok/Q.length*100);
+  ['qa','nav','stats'].forEach(id=>document.getElementById(id).style.display='none');
+  document.querySelector('.prog-row').style.display='none';
+  document.querySelector('.hdr').style.display='none';
+  const gr=[
+    [0,3,'يحتاج مراجعة شاملة','راجع مادة الغازات من البداية مع التركيز على نظرية الحركة الجزيئية وقانون جراهام.'],
+    [4,5,'مستوى مقبول','أساس جيد! راجع الأسئلة الخاطئة وتدرّب على المسائل الحسابية أكثر.'],
+    [6,7,'مستوى جيد','أداء جيد. تدرّب على مزيد من المسائل التطبيقية لترسيخ الفهم.'],
+    [8,9,'مستوى متميز','تقريباً كامل! راجع الخطأ أو الخطأين وستكون جاهزاً للمنافسة.'],
+    [10,10,'مستوى الأولمبياد','إجابات كاملة! أنت مؤهل حقاً للمنافسة في الأولمبياد الكيميائي.']
+  ];
+  const [,,g,m]=gr.find(([lo,hi])=>ok>=lo&&ok<=hi);
+  document.getElementById('scn').textContent=ok;
+  document.getElementById('scg').textContent=g;
+  document.getElementById('scm').textContent=m;
+  document.getElementById('scc').textContent=ok;
+  document.getElementById('sce').textContent=no;
+  document.getElementById('scp').textContent=pct+'%';
+  let dots='';
+  ans.forEach((a,i)=>{ dots+=`<div class="qdot ${a===Q[i].ans?'c':'e'}">${i+1}</div>`; });
+  document.getElementById('scd').innerHTML=dots;
+  document.getElementById('sc').classList.add('show');
+}
+function restart(){
+  cur=0; ans=new Array(Q.length).fill(null);
+  ['qa','nav','stats'].forEach(id=>document.getElementById(id).style.display='');
+  document.querySelector('.prog-row').style.display='';
+  document.querySelector('.hdr').style.display='';
+  document.getElementById('sc').classList.remove('show');
+  document.getElementById('sok').style.display='none';
+  document.getElementById('sno').style.display='none';
+  document.getElementById('nb').className='nbtn';
+  render();
+}
+render();
+</script>
+</body>
+</html>
